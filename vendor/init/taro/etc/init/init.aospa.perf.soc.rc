@@ -3,6 +3,15 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+on init
+    mkdir /dev/cpuctl/surfaceflinger
+    chown system system /dev/cpuctl/surfaceflinger
+    chown system system /dev/cpuctl/surfaceflinger/tasks
+    chown system system /dev/cpuctl/surfaceflinger/cgroup.procs
+    chmod 0664 /dev/cpuctl/surfaceflinger/tasks
+    chmod 0664 /dev/cpuctl/surfaceflinger/cgroup.procs
+    write /dev/cpuctl/surfaceflinger/cpu.uclamp.min 27
+
 on property:vendor.post_boot.parsed=1
     # CPUSets
     write /dev/cpuset/foreground/cpus 0-6

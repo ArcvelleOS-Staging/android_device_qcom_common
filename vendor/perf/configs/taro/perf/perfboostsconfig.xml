@@ -937,6 +937,7 @@
                            0x40C8C000, 100000000, 0x40CD8000, 100, 0x41000000, 3, 0x40C78000, 0,
                            0x40C7C000, 0, 0x40800100, 806, 0x40C90000, 0x70"/>
 
+    <!-- ukee has no compositor TIDs for PID Affine. Keep its other hint resources. -->
     <!-- PiCard Early Wakeup both GPU and Display -->
         <!-- 60, 90fps: CPUBOOST_MIN_FREQ LITTLE Core resource opcode, value-->
         <!-- 120fps & above: PID Affine opcode, value -->
@@ -949,20 +950,32 @@
                 Id="0x00001098" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="90"
                 Resources="0x40800100, 700, 0x42834000, 1, 0x41C0C000, 0" />
         <Config
-                Id="0x00001098" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="120"
+                Id="0x00001098" Type="0" Enable="true" Target="taro,cape" Timeout="2000" Fps="120"
                 Resources="0x42C20000, 1, 0x42834000, 1, 0x41C0C000, 0" />
         <Config
-                Id="0x00001098" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="144"
+                Id="0x00001098" Type="0" Enable="true" Target="ukee" Timeout="2000" Fps="120"
+                Resources="0x42834000, 1, 0x41C0C000, 0" />
+        <Config
+                Id="0x00001098" Type="0" Enable="true" Target="taro,cape" Timeout="2000" Fps="144"
                 Resources="0x42C20000, 1, 0x42834000, 1, 0x41C0C000, 0" />
+        <Config
+                Id="0x00001098" Type="0" Enable="true" Target="ukee" Timeout="2000" Fps="144"
+                Resources="0x42834000, 1, 0x41C0C000, 0" />
         <Config
                 Id="0x00001098" Type="0" Enable="true" Target="cape" Timeout="2000" Fps="165"
                 Resources="0x42C20000, 1, 0x42834000, 1, 0x41C0C000, 0" />
         <Config
-                Id="0x00001098" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="180"
+                Id="0x00001098" Type="0" Enable="true" Target="taro,cape" Timeout="2000" Fps="180"
                 Resources="0x42C20000, 1, 0x42834000, 1, 0x41C0C000, 0" />
         <Config
-                Id="0x00001098" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="240"
+                Id="0x00001098" Type="0" Enable="true" Target="ukee" Timeout="2000" Fps="180"
+                Resources="0x42834000, 1, 0x41C0C000, 0" />
+        <Config
+                Id="0x00001098" Type="0" Enable="true" Target="taro,cape" Timeout="2000" Fps="240"
                 Resources="0x42C20000, 1, 0x42834000, 1, 0x41C0C000, 0" />
+        <Config
+                Id="0x00001098" Type="0" Enable="true" Target="ukee" Timeout="2000" Fps="240"
+                Resources="0x42834000, 1, 0x41C0C000, 0" />
 
         <!-- GPU_IDLE_TIMER resource opcode, value-->
         <!-- DISPLAY EARLY WAKEUP opcode, value-->
@@ -981,20 +994,32 @@
                 Id="0x00001099" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="90"
                 Resources="0x40800100, 700, 0x42834000, 1" />
          <Config
-                Id="0x00001099" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="120"
+                Id="0x00001099" Type="0" Enable="true" Target="taro,cape" Timeout="2000" Fps="120"
                 Resources="0x42C20000, 1, 0x42834000, 1" />
          <Config
-                Id="0x00001099" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="144"
+                Id="0x00001099" Type="0" Enable="true" Target="ukee" Timeout="2000" Fps="120"
+                Resources="0x42834000, 1" />
+         <Config
+                Id="0x00001099" Type="0" Enable="true" Target="taro,cape" Timeout="2000" Fps="144"
                 Resources="0x42C20000, 1, 0x42834000, 1" />
+         <Config
+                Id="0x00001099" Type="0" Enable="true" Target="ukee" Timeout="2000" Fps="144"
+                Resources="0x42834000, 1" />
         <Config
                 Id="0x00001099" Type="0" Enable="true" Target="cape" Timeout="2000" Fps="165"
                 Resources="0x42C20000, 1, 0x42834000, 1" />
          <Config
-                Id="0x00001099" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="180"
+                Id="0x00001099" Type="0" Enable="true" Target="taro,cape" Timeout="2000" Fps="180"
                 Resources="0x42C20000, 1, 0x42834000, 1" />
          <Config
-                Id="0x00001099" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="240"
+                Id="0x00001099" Type="0" Enable="true" Target="ukee" Timeout="2000" Fps="180"
+                Resources="0x42834000, 1" />
+         <Config
+                Id="0x00001099" Type="0" Enable="true" Target="taro,cape" Timeout="2000" Fps="240"
                 Resources="0x42C20000, 1, 0x42834000, 1" />
+         <Config
+                Id="0x00001099" Type="0" Enable="true" Target="ukee" Timeout="2000" Fps="240"
+                Resources="0x42834000, 1" />
 
         <!-- GPU_IDLE_TIMER resource opcode, value-->
         <Config
@@ -1012,20 +1037,32 @@
                 Id="0x0000109A" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="90"
                 Resources="0x40800100, 700, 0x41C0C000, 0" />
         <Config
-                Id="0x0000109A" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="120"
+                Id="0x0000109A" Type="0" Enable="true" Target="taro,cape" Timeout="2000" Fps="120"
                 Resources="0x42C20000, 1, 0x41C0C000, 0" />
         <Config
-                Id="0x0000109A" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="144"
+                Id="0x0000109A" Type="0" Enable="true" Target="ukee" Timeout="2000" Fps="120"
+                Resources="0x41C0C000, 0" />
+        <Config
+                Id="0x0000109A" Type="0" Enable="true" Target="taro,cape" Timeout="2000" Fps="144"
                 Resources="0x42C20000, 1, 0x41C0C000, 0" />
+        <Config
+                Id="0x0000109A" Type="0" Enable="true" Target="ukee" Timeout="2000" Fps="144"
+                Resources="0x41C0C000, 0" />
         <Config
                 Id="0x0000109A" Type="0" Enable="true" Target="cape" Timeout="2000" Fps="165"
                 Resources="0x42C20000, 1, 0x41C0C000, 0" />
         <Config
-                Id="0x0000109A" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="180"
+                Id="0x0000109A" Type="0" Enable="true" Target="taro,cape" Timeout="2000" Fps="180"
                 Resources="0x42C20000, 1, 0x41C0C000, 0" />
         <Config
-                Id="0x0000109A" Type="0" Enable="true" Target="taro,cape,ukee" Timeout="2000" Fps="240"
+                Id="0x0000109A" Type="0" Enable="true" Target="ukee" Timeout="2000" Fps="180"
+                Resources="0x41C0C000, 0" />
+        <Config
+                Id="0x0000109A" Type="0" Enable="true" Target="taro,cape" Timeout="2000" Fps="240"
                 Resources="0x42C20000, 1, 0x41C0C000, 0" />
+        <Config
+                Id="0x0000109A" Type="0" Enable="true" Target="ukee" Timeout="2000" Fps="240"
+                Resources="0x41C0C000, 0" />
 
         <!-- DISPLAY EARLY WAKEUP opcode, value-->
         <Config
@@ -1037,23 +1074,35 @@
         <!-- GPU MIN_FREQUENCY resource opcode,value -->
         <!-- PID Affine opcode,value -->
         <Config
-                Id="0x00001097" Type="0" Enable="true" Timeout="5000" Target="taro,cape,ukee" Fps="120"
+                Id="0x00001097" Type="0" Enable="true" Timeout="5000" Target="taro,cape" Fps="120"
                 Resources="0x40800000, 1500, 0x42804000, 0, 0x42C20000, 1" />
+        <Config
+                Id="0x00001097" Type="0" Enable="true" Timeout="5000" Target="ukee" Fps="120"
+                Resources="0x40800000, 1500, 0x42804000, 0" />
 
         <Config
-                Id="0x00001097" Type="0" Enable="true" Timeout="5000" Target="taro,cape,ukee" Fps="144"
+                Id="0x00001097" Type="0" Enable="true" Timeout="5000" Target="taro,cape" Fps="144"
                 Resources="0x40800000, 1500, 0x42804000, 0, 0x42C20000, 1" />
+        <Config
+                Id="0x00001097" Type="0" Enable="true" Timeout="5000" Target="ukee" Fps="144"
+                Resources="0x40800000, 1500, 0x42804000, 0" />
         <Config
                 Id="0x00001097" Type="0" Enable="true" Timeout="5000" Target="cape" Fps="165"
                 Resources="0x40800000, 1500, 0x42804000, 0, 0x42C20000, 1" />
 
         <Config
-                Id="0x00001097" Type="0" Enable="true" Timeout="5000" Target="taro,cape,ukee" Fps="180"
+                Id="0x00001097" Type="0" Enable="true" Timeout="5000" Target="taro,cape" Fps="180"
                 Resources="0x40800000, 1500, 0x42804000, 0, 0x42C20000, 1" />
+        <Config
+                Id="0x00001097" Type="0" Enable="true" Timeout="5000" Target="ukee" Fps="180"
+                Resources="0x40800000, 1500, 0x42804000, 0" />
 
         <Config
-                Id="0x00001097" Type="0" Enable="true" Timeout="5000" Target="taro,cape,ukee" Fps="240"
+                Id="0x00001097" Type="0" Enable="true" Timeout="5000" Target="taro,cape" Fps="240"
                 Resources="0x40800000, 1500, 0x42804000, 0, 0x42C20000, 1" />
+        <Config
+                Id="0x00001097" Type="0" Enable="true" Timeout="5000" Target="ukee" Fps="240"
+                Resources="0x40800000, 1500, 0x42804000, 0" />
 
     <!--Large Comp Hint -->
         <!-- CPU min freq resource opcode, value -->

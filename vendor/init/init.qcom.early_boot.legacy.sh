@@ -49,18 +49,20 @@ fi
 # Update permissions
 chown system.system /sys/devices/platform/soc/18800000.qcom,icnss/net/wlan*/queues/rx-*/rps_cpus
 chmod 0660 /sys/devices/platform/soc/17a10040.qcom,wcn6750/net/wlan*/queues/rx-*/rps_cpus
-chown system.graphics /sys/devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card*/sde-crtc-* lineptr_value
-chmod 0664 /sys/devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card*/sde-crtc-* lineptr_value
-chmod system.system /dev/hgsl
-chmod 0666 /dev/hgsl
-chmod system.audio /dev/spidev22.0
-chmod 0660 /dev/spidev22.0
-chmod system.audio /dev/spidev10.0
-chmod 0660 /dev/spidev10.0
-chown system.audio /dev/virt_sndcard_ctl
-chmod 0660 system.audio /dev/virt_sndcard_ctl
-chown system.audio /dev/virt-eavb
-chmod 0660 system.audio /dev/virt-eavb
+for node in /sys/devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card*/sde-crtc-*/lineptr_value; do
+    [ -f "$node" ] || continue
+    chown system:graphics "$node"
+    chmod 0664 "$node"
+done
+
+if [ -c /dev/hgsl ]; then
+    chown system:system /dev/hgsl && chmod 0666 /dev/hgsl
+fi
+
+for node in /dev/spidev22.0 /dev/spidev10.0 /dev/virt_sndcard_ctl /dev/virt-eavb; do
+    [ -c "$node" ] || continue
+    chown system:audio "$node" && chmod 0660 "$node"
+done
 
 
 target=`getprop ro.board.platform`

@@ -10,6 +10,11 @@ BOARD_VENDOR_SEPOLICY_DIRS += \
     $(COMMON_SEPOLICY_PATH)/generic/vendor/$(TARGET_SEPOLICY_DIR) \
     $(COMMON_SEPOLICY_PATH)/qva/vendor/$(TARGET_SEPOLICY_DIR)
 
+# QMS and its clients are declared by Qualcomm's shared vendor policy.
+ifneq ($(filter device/qcom/sepolicy_vndr/qva/vendor/common,$(BOARD_VENDOR_SEPOLICY_DIRS)),)
+    BOARD_SEPOLICY_M4DEFS += qcom_has_qms_policy=1
+endif
+
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
     SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
         $(COMMON_SEPOLICY_PATH)/qva/vendor/test

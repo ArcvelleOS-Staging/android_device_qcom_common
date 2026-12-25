@@ -1,1 +1,3 @@
-vendor.qti.data.qmsservice.IQmsService  u:object_r:vendor_qms_service:s0
+ifdef(`qcom_has_qms_policy', `
+vendor.qti.data.qmsservice.IQmsService  u:object_r:vendor_qms_vndservice:s0
+')

@@ -54,16 +54,15 @@ for node in /sys/devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card*/sde-crtc-*
     chown system:graphics "$node"
     chmod 0664 "$node"
 done
-chmod system.system /dev/hgsl
-chmod 0666 /dev/hgsl
-chmod system.audio /dev/spidev22.0
-chmod 0660 /dev/spidev22.0
-chmod system.audio /dev/spidev10.0
-chmod 0660 /dev/spidev10.0
-chown system.audio /dev/virt_sndcard_ctl
-chmod 0660 system.audio /dev/virt_sndcard_ctl
-chown system.audio /dev/virt-eavb
-chmod 0660 system.audio /dev/virt-eavb
+
+if [ -c /dev/hgsl ]; then
+    chown system:system /dev/hgsl && chmod 0666 /dev/hgsl
+fi
+
+for node in /dev/spidev22.0 /dev/spidev10.0 /dev/virt_sndcard_ctl /dev/virt-eavb; do
+    [ -c "$node" ] || continue
+    chown system:audio "$node" && chmod 0660 "$node"
+done
 
 
 target=`getprop ro.board.platform`

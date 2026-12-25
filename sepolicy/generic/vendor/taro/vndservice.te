@@ -1,0 +1,14 @@
+# Stock QMS uses /dev/vndbinder. Keep its registration separate from
+# vendor_qms_service, which belongs to the framework Binder registry.
+type vendor_qms_vndservice, vndservice_manager_type;
+add_service(vendor_qms, vendor_qms_vndservice)
+
+# Mirror only the vendor clients already permitted to look up QMS.
+allow {
+    vendor_cnd
+    vendor_hal_gnss_qti
+    vendor_hal_perf_default
+    vendor_location_lowi_server
+    vendor_location_xtwifi_client
+    vendor_sec_nvm
+} vendor_qms_vndservice:service_manager find;
